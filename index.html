@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knapsack Visualizer</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Задачі рюкзака</h1>
+
+      <div class="card">
+        <h2>Конфігурація</h2>
+
+        <div class="grid">
+          <div>
+            <label>Кількість предметів</label>
+            <input type="number" id="count" value="7" min="1" max="20" />
+          </div>
+
+          <div>
+            <label>Місткість рюкзака (W)</label>
+            <input type="number" id="capacity" value="24" />
+          </div>
+
+          <div>
+            <label>Ваги предметів</label>
+            <input type="text" id="weights" value="9,3,3,3,5,8,9" />
+          </div>
+
+          <div>
+            <label>Цінності предметів</label>
+            <input type="text" id="values" value="11,10,6,4,15,3,12" />
+          </div>
+
+          <div>
+            <label>Алгоритм</label>
+
+            <select id="algorithm">
+              <option value="dp">Динамічне програмування</option>
+
+              <option value="greedy">Жадібний алгоритм</option>
+
+              <option value="recursive">Рекурсивний метод</option>
+
+              <option value="bruteforce">Повний перебір</option>
+
+              <option value="bnb">Метод гілок і меж</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="slider-box">
+          <label>
+            Швидкість анімації:
+            <span id="speedValue">300</span> ms
+          </label>
+
+          <input
+            type="range"
+            min="50"
+            max="2000"
+            value="300"
+            id="speedSlider"
+          />
+        </div>
+
+        <div class="buttons">
+          <button class="btn-primary" onclick="loadDefaultData()">
+            Завантажити готові дані
+          </button>
+
+          <button class="btn-success" onclick="startVisualization()">
+            Почати
+          </button>
+
+          <button class="btn-warning" onclick="pauseVisualization()">
+            Пауза
+          </button>
+
+          <button class="btn-primary" onclick="stepVisualization()">
+            Крок
+          </button>
+
+          <button class="btn-danger" onclick="resetAll()">Зупинити</button>
+        </div>
+
+        <div class="status" id="status">Очікування натискання лапкою...</div>
+      </div>
+
+      <div class="card">
+        <h2>Результати</h2>
+
+        <div class="result-box">
+          <div class="result-item">
+            <h3>Максимальна цінність</h3>
+            <p id="maxValue">-</p>
+          </div>
+
+          <div class="result-item">
+            <h3>Вибрані предмети</h3>
+            <p id="selectedItems">-</p>
+          </div>
+
+          <div class="result-item">
+            <h3>Загальна вага</h3>
+            <p id="totalWeight">-</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn tab-active" onclick="switchTab('dpTab', this)">
+            DP Таблиця
+          </button>
+
+          <button class="tab-btn" onclick="switchTab('treeTab', this)">
+            Дерево рішень
+          </button>
+        </div>
+
+        <div class="tab-content active" id="dpTab">
+          <h2>Візуалізація динамічного програмування</h2>
+
+          <div id="dpTable"></div>
+        </div>
+
+        <div class="tab-content" id="treeTab">
+          <h2>Візуалізація дерева рішень</h2>
+
+          <div class="tree-container" id="treeContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
